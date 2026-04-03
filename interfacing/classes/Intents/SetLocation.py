@@ -1,5 +1,3 @@
-from interfacing.classes.Search import Search
-
 class SouthEast():
     def __call__(self, **kwargs):
         sim = kwargs['sim']
@@ -26,6 +24,8 @@ class MidWest():
 
 class SetLocation():
     def __call__(self, **kwargs):
+        from interfacing.classes.Search import Search
+
         sim = kwargs['sim']
         loc = kwargs['loc']
         finder = Search()

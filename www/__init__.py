@@ -1,3 +1,6 @@
+import os
+import secrets
+
 from flask import Flask, render_template, request, flash, jsonify
 import sys
 from interfacing.classes.SimManager import SimManager
@@ -7,7 +10,7 @@ start = ['begin', 'start', 'lets go']
 manager = SimManager()
 
 app = Flask(__name__)
-app.secret_key = b'_5#y2L"F4Q8z\n\xec]/'
+app.secret_key = os.environ.get("DISASTER_RESPONSE_SECRET_KEY", secrets.token_hex(32))
 
 @app.route('/')
 @app.route('/home/')

@@ -1,14 +1,22 @@
 import json
 import random
 import numpy as np
-import os
-from sigfig import round as round_sigfig
+from pathlib import Path
+
+
+def round_sigfig(value, digits):
+    if value == 0:
+        return 0
+    return float(f"{value:.{digits}g}")
 
 class DisasterReader():
     def __init__(self, name, severity=None):
         if severity is None:
             self._severity = random.random()
-        with open(os.path.join('Disasters', name + '.json')) as fid:
+        disaster_path = Path.cwd() / "Disasters" / f"{name}.json"
+        if not disaster_path.exists():
+            disaster_path = Path(__file__).resolve().parent.parent / "Disasters" / f"{name}.json"
+        with disaster_path.open() as fid:
             data = fid.read()
         disasters = json.loads(data)
         disaster = int(self._severity * len(disasters)) # Pick from disasters based on severity

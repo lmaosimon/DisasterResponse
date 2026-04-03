@@ -1,6 +1,5 @@
 from Simulation.Objects import Locations
 from Simulation.DisasterReader import DisasterReader
-from interfacing.classes.Search import Search
 
 import random
 import os
