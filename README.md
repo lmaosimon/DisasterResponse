@@ -23,17 +23,37 @@ Disaster Response is an educational crisis-management simulator that now exposes
 - `GET /api/v1/sessions/<session_id>`
 - `POST /api/v1/sessions/<session_id>/actions`
 
+## Local Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+make install
+make test
+make api
+```
+
+The API will start on `http://127.0.0.1:8000`.
+
+## Container Workflow
+
+```bash
+make docker-build
+make docker-run
+```
+
 ## Verification
 
 Run the full Python test suite:
 
 ```bash
-python3 -m unittest discover -s Test -t . -v
+make test
 ```
 
 If you use the browser interface and want a stable Flask session secret across restarts, set:
 
 ```bash
+cp .env.example .env
 export DISASTER_RESPONSE_SECRET_KEY='replace-with-a-random-value'
 ```
 
